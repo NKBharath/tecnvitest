@@ -1,0 +1,262 @@
+body {
+  margin: 0;
+  
+}
+
+.wrapper {
+ 
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+.hero {
+  position: relative;
+  
+  width: 100%;
+  height: 100vh;
+  background-image:
+    /* GRID (top layer) */
+    linear-gradient(to right, rgba(255,255,255,0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,0.08) 1px, transparent 1px),
+
+    /* GRADIENT (bottom layer) */
+    linear-gradient(to bottom, #1a1a2e 0%, #0a0a0f 50%);
+
+  background-size:
+    100px 100px,
+    100px 100px,
+    100% 100%;
+}
+.intro-content{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+.tittle{
+  font-size: 80px;
+  font-weight: 700;
+  top: 25px;
+}
+.mission{
+  max-width: 900px;
+  text-align: center;
+  font-size: 25px;
+  color: rgb(168, 168, 168);
+  font-weight: 700;
+}
+.logo {
+  position: absolute;
+  top: 35.2%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+}
+
+.logo img {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+}
+
+.circle {
+  position: absolute;
+  border: 4px solid transparent;
+  border-top: 2px solid #8b5cf6;
+  border-radius: 50%;
+  top: 47%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+
+.c1 {
+  width: 200px;
+  height: 200px;
+  animation: spin 2s linear 2, stopbottom 0.5s forwards 4s;
+}
+
+.c2 {
+  width: 220px;
+  height: 220px;
+  animation: spinReverse 2s linear 2, stopright 0.5s forwards 4s;
+}
+
+.c3 {
+  width: 240px;
+  height: 240px;
+  animation: spin 2s linear 2, stopleft 0.5s forwards 4s;
+}
+
+/* ROTATION */
+@keyframes spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes spinReverse {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(-360deg);
+  }
+}
+
+@keyframes stopbottom {
+  to{
+    transform: translate(-100px, -100px) rotate(180deg);
+  }
+}
+
+@keyframes stopright {
+
+  to {
+    transform: translate(-95px, -100px) rotate(-270deg);
+    width: 195px;   
+    height: 195px;
+  }
+}
+@keyframes stopleft {
+
+  to {
+    transform: translate(-100px, -100px) rotate(270deg);
+    width: 195px;  
+    height: 195px;
+  }
+}
+
+.lines {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.line {
+  stroke: #8b5cf6;
+  stroke-width: 1;
+  fill: none;
+
+  /* hidden initially */
+  stroke-dasharray: 150;
+  stroke-dashoffset: 150;
+
+  /* all lines start SAME TIME */
+  animation: drawLine 1s ease forwards;
+  animation-delay: 4.5s;
+}
+
+@keyframes drawLine {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+
+
+.cards {
+  position: absolute;
+  width: 100%;
+}
+
+/* base card */
+.card {
+  position: absolute;
+  width: 190px;
+  height: 80px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+}
+.card1:hover, .card2:hover, .card3:hover {
+  background-color: #8b5cf6;
+  border-radius: 10px;
+  transform: scale(1.1);
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+/* exact alignment with lines */
+.card1 {
+  top: 105px;
+  left: 371px;
+}
+
+.card2 {
+  top: 347px;
+  left: 665px;
+}
+
+.card3 {
+  top: 105px;
+  right: 372px;
+}
+
+.border1 {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.border1 rect {
+  fill: none;
+  stroke: #8b5cf6;
+  stroke-width: 2;
+
+  stroke-dasharray: 760;
+  stroke-dashoffset: 760;
+
+  animation: borderDraw 1s linear forwards;
+  animation-delay: 5s;
+}
+
+@keyframes borderDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+
+.card div {
+  opacity: 0;
+  z-index: 2;
+
+  animation: showText 0.5s ease forwards;
+  animation-delay: 6s;
+}
+
+@keyframes showText {
+  to {
+    opacity: 1;
+  }
+}
+
+.know-more {
+  margin-top: 20px;
+  position: absolute;
+  font-size: 24px;
+  color: #d400ff;
+  font-weight: 500;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0;
+  animation: knowmore 1s ease-in 6.5s forwards;
+}
+
+@keyframes knowmore {
+   from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
